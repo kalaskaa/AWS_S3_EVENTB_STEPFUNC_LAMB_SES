@@ -1,6 +1,6 @@
 # CyberPodium Scholarship Processing
 
-CyberPodium is a serverless AWS solution that automates scholarship processing for student records. A CSV file uploaded to Amazon S3 triggers an AWS Step Functions workflow that parses the file, calculates scholarship percentages, sends personalized emails through Amazon SES, and writes processed output files back to S3.
+CyberPodium Scholarship Processing is a serverless AWS solution that automates scholarship processing for student records. A CSV file uploaded to Amazon S3 triggers an AWS Step Functions workflow that parses the file, calculates scholarship percentages, sends personalized emails through Amazon SES, and writes processed output files back to S3.
 
 ## What this solution does
 - Accepts student data through an uploaded CSV file in S3.
