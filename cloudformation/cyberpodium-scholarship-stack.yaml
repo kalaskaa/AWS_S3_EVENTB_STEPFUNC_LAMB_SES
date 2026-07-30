@@ -1,0 +1,536 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CyberPodium Student Scholarship Processing - Production Ready Stack'
+
+Parameters:
+  BaseTuitionFee:
+    Type: Number
+    Default: 100000
+    Description: "The base tuition fee used to calculate scholarship savings in the email report."
+  CodeBucketName:
+    Type: String
+    Description: "The name of the S3 bucket where the Lambda deployment ZIP files are stored."
+  ArtifactPrefix:
+    Type: String
+    Default: ""
+    Description: "The S3 folder prefix where zip files are stored. Include a trailing slash if you use a folder, for example artifact/."
+  SenderEmail:
+    Type: String
+    Description: "The verified SES sender email address to use for scholarship notifications."
+
+Conditions:
+  HasArtifactPrefix: !Not [!Equals [!Ref ArtifactPrefix, ""]]
+
+Resources:
+  # ---------------------------------------------------------
+  # S3 Bucket (Single Source of Truth)
+  # ---------------------------------------------------------
+  CyberpodiumStudentDataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: cyberpodium-student-data-bucket
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      NotificationConfiguration:
+        EventBridgeConfiguration:
+          EventBridgeEnabled: true
+
+  # ---------------------------------------------------------
+  # IAM Roles
+  # ---------------------------------------------------------
+  CyberpodiumLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: cyberpodium-lambda-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: cyberpodium-lambda-policy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: "*"
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                Resource: !Sub "arn:aws:s3:::cyberpodium-student-data-bucket/*"
+              - Effect: Allow
+                Action:
+                  - ses:SendEmail
+                  - ses:SendRawEmail
+                Resource: "*"
+
+  CyberpodiumStepFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: cyberpodium-stepfunction-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: states.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: cyberpodium-stepfunction-policy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - lambda:InvokeFunction
+                Resource: !Sub "arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:cyberpodium-*"
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogDelivery
+                  - logs:GetLogDelivery
+                  - logs:UpdateLogDelivery
+                  - logs:DeleteLogDelivery
+                  - logs:ListLogDeliveries
+                  - logs:PutResourcePolicy
+                  - logs:DescribeResourcePolicies
+                  - logs:DescribeLogGroups
+                Resource: "*"
+              - Effect: Allow
+                Action:
+                  - logs:PutLogEvents
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                Resource: "*"
+
+  CyberpodiumEventBridgeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: cyberpodium-eventbridge-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: cyberpodium-eventbridge-policy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - states:StartExecution
+                Resource: !GetAtt CyberpodiumStepFunction.Arn
+
+  # ---------------------------------------------------------
+  # CloudWatch Log Groups
+  # ---------------------------------------------------------
+  ReadCSVLambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/cyberpodium-readcsv-lambda
+      RetentionInDays: 14
+
+  CalculateScholarshipLambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/cyberpodium-calculatescholarship-lambda
+      RetentionInDays: 14
+
+  SendEmailLambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/cyberpodium-sendemail-lambda
+      RetentionInDays: 14
+
+  GenerateOutputCSVLambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/cyberpodium-generateoutputcsv-lambda
+      RetentionInDays: 14
+
+  UploadCSVToS3LambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/cyberpodium-uploadcsv-lambda
+      RetentionInDays: 14
+
+  GenerateSummaryLambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/cyberpodium-generatesummary-lambda
+      RetentionInDays: 14
+
+  SummaryReportLambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/cyberpodium-summaryreport-lambda
+      RetentionInDays: 14
+
+  StepFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/vendedlogs/states/cyberpodium-step-function-logs
+      RetentionInDays: 14
+
+  StepFunctionsLogResourcePolicy:
+    Type: AWS::Logs::ResourcePolicy
+    Properties:
+      PolicyName: cyberpodium-stepfunctions-log-resource-policy
+      PolicyDocument: !Sub |
+        {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "StepFunctionsCloudWatchLogsAccess",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "states.amazonaws.com"
+              },
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:CreateLogGroup"
+              ],
+              "Resource": [
+                "${StepFunctionLogGroup.Arn}:*"
+              ]
+            }
+          ]
+        }
+
+  # ---------------------------------------------------------
+  # Lambda Functions (Deployable from S3)
+  # ---------------------------------------------------------
+  ReadCSVLambda:
+    Type: AWS::Lambda::Function
+    DependsOn: ReadCSVLambdaLogGroup
+    Properties:
+      FunctionName: cyberpodium-readcsv-lambda
+      Handler: cyberpodium-readcsv_lambda_function.lambda_handler
+      Role: !GetAtt CyberpodiumLambdaRole.Arn
+      Code:
+        S3Bucket: !Ref CodeBucketName
+        S3Key: !If
+          - HasArtifactPrefix
+          - !Sub "${ArtifactPrefix}cyberpodium-readcsv_lambda_function.zip"
+          - cyberpodium-readcsv_lambda_function.zip
+      Runtime: python3.11
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          BUCKET_NAME: !Ref CyberpodiumStudentDataBucket
+
+  CalculateScholarshipLambda:
+    Type: AWS::Lambda::Function
+    DependsOn: CalculateScholarshipLambdaLogGroup
+    Properties:
+      FunctionName: cyberpodium-calculatescholarship-lambda
+      Handler: cyberpodium-calculatescholarship_lambda_function.lambda_handler
+      Role: !GetAtt CyberpodiumLambdaRole.Arn
+      Code:
+        S3Bucket: !Ref CodeBucketName
+        S3Key: !If
+          - HasArtifactPrefix
+          - !Sub "${ArtifactPrefix}cyberpodium-calculatescholarship_lambda_function.zip"
+          - cyberpodium-calculatescholarship_lambda_function.zip
+      Runtime: python3.11
+      Timeout: 30
+      MemorySize: 256
+
+  SendEmailLambda:
+    Type: AWS::Lambda::Function
+    DependsOn: SendEmailLambdaLogGroup
+    Properties:
+      FunctionName: cyberpodium-sendemail-lambda
+      Handler: cyberpodium-sendemail_lambda_function.lambda_handler
+      Role: !GetAtt CyberpodiumLambdaRole.Arn
+      Code:
+        S3Bucket: !Ref CodeBucketName
+        S3Key: !If
+          - HasArtifactPrefix
+          - !Sub "${ArtifactPrefix}cyberpodium-sendemail_lambda_function.zip"
+          - cyberpodium-sendemail_lambda_function.zip
+      Runtime: python3.11
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          SENDER_EMAIL: !Ref SenderEmail
+          BASE_TUITION_FEE: !Ref BaseTuitionFee
+
+  GenerateOutputCSVLambda:
+    Type: AWS::Lambda::Function
+    DependsOn: GenerateOutputCSVLambdaLogGroup
+    Properties:
+      FunctionName: cyberpodium-generateoutputcsv-lambda
+      Handler: cyberpodium-generateoutputcsv_lambda_function.lambda_handler
+      Role: !GetAtt CyberpodiumLambdaRole.Arn
+      Code:
+        S3Bucket: !Ref CodeBucketName
+        S3Key: !If
+          - HasArtifactPrefix
+          - !Sub "${ArtifactPrefix}cyberpodium-generateoutputcsv_lambda_function.zip"
+          - cyberpodium-generateoutputcsv_lambda_function.zip
+      Runtime: python3.11
+      Timeout: 30
+      MemorySize: 256
+
+  UploadCSVToS3Lambda:
+    Type: AWS::Lambda::Function
+    DependsOn: UploadCSVToS3LambdaLogGroup
+    Properties:
+      FunctionName: cyberpodium-uploadcsv-lambda
+      Handler: cyberpodium-uploadcsv_lambda_function.lambda_handler
+      Role: !GetAtt CyberpodiumLambdaRole.Arn
+      Code:
+        S3Bucket: !Ref CodeBucketName
+        S3Key: !If
+          - HasArtifactPrefix
+          - !Sub "${ArtifactPrefix}cyberpodium-uploadcsv_lambda_function.zip"
+          - cyberpodium-uploadcsv_lambda_function.zip
+      Runtime: python3.11
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          BUCKET_NAME: !Ref CyberpodiumStudentDataBucket
+          OUTPUT_PREFIX: "processed-data/processed_students.csv"
+
+  GenerateSummaryLambda:
+    Type: AWS::Lambda::Function
+    DependsOn: GenerateSummaryLambdaLogGroup
+    Properties:
+      FunctionName: cyberpodium-generatesummary-lambda
+      Handler: cyberpodium-generatesummary_lambda_function.lambda_handler
+      Role: !GetAtt CyberpodiumLambdaRole.Arn
+      Code:
+        S3Bucket: !Ref CodeBucketName
+        S3Key: !If
+          - HasArtifactPrefix
+          - !Sub "${ArtifactPrefix}cyberpodium-generatesummary_lambda_function.zip"
+          - cyberpodium-generatesummary_lambda_function.zip
+      Runtime: python3.11
+      Timeout: 30
+      MemorySize: 256
+
+  SummaryReportLambda:
+    Type: AWS::Lambda::Function
+    DependsOn: SummaryReportLambdaLogGroup
+    Properties:
+      FunctionName: cyberpodium-summaryreport-lambda
+      Handler: cyberpodium-summaryreport_lambda_function.lambda_handler
+      Role: !GetAtt CyberpodiumLambdaRole.Arn
+      Code:
+        S3Bucket: !Ref CodeBucketName
+        S3Key: !If
+          - HasArtifactPrefix
+          - !Sub "${ArtifactPrefix}cyberpodium-summaryreport_lambda_function.zip"
+          - cyberpodium-summaryreport_lambda_function.zip
+      Runtime: python3.11
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          BUCKET_NAME: !Ref CyberpodiumStudentDataBucket
+          REPORT_PREFIX: "processed-data/summary-report.json"
+
+  # ---------------------------------------------------------
+  # AWS Step Functions State Machine
+  # ---------------------------------------------------------
+  CyberpodiumStepFunction:
+    Type: AWS::StepFunctions::StateMachine
+    DependsOn:
+      - CyberpodiumStepFunctionRole
+      - StepFunctionLogGroup
+      - StepFunctionsLogResourcePolicy
+    Properties:
+      StateMachineName: cyberpodium-step-function
+      RoleArn: !GetAtt CyberpodiumStepFunctionRole.Arn
+      LoggingConfiguration:
+        Destinations:
+          - CloudWatchLogsLogGroup:
+              LogGroupArn: !GetAtt StepFunctionLogGroup.Arn
+        IncludeExecutionData: true
+        Level: ALL
+      DefinitionString: !Sub |
+        {
+          "Comment": "AWS Student Scholarship Processing using Step Functions",
+          "StartAt": "Initialize Workflow",
+          "States": {
+            "Initialize Workflow": {
+              "Type": "Pass",
+              "Next": "ReadCSVLambda"
+            },
+            "ReadCSVLambda": {
+              "Type": "Task",
+              "Resource": "${ReadCSVLambda.Arn}",
+              "Next": "Process Each Student",
+              "ResultPath": "$.student_data"
+            },
+            "Process Each Student": {
+              "Type": "Map",
+              "ItemsPath": "$.student_data.students",
+              "ResultPath": "$.processed_students",
+              "MaxConcurrency": 10,
+              "ItemProcessor": {
+                "ProcessorConfig": {
+                  "Mode": "INLINE"
+                },
+                "StartAt": "CalculateScholarshipLambda",
+                "States": {
+                  "CalculateScholarshipLambda": {
+                    "Type": "Task",
+                    "Resource": "${CalculateScholarshipLambda.Arn}",
+                    "Next": "Email Available?"
+                  },
+                  "Email Available?": {
+                    "Type": "Choice",
+                    "Choices": [
+                      {
+                        "And": [
+                          {
+                            "Variable": "$.email",
+                            "IsPresent": true
+                          },
+                          {
+                            "Variable": "$.email",
+                            "StringGreaterThan": ""
+                          }
+                        ],
+                        "Next": "SendEmailLambda"
+                      }
+                    ],
+                    "Default": "Log Email Not Available"
+                  },
+                  "SendEmailLambda": {
+                    "Type": "Task",
+                    "Resource": "${SendEmailLambda.Arn}",
+                    "Retry": [
+                      {
+                        "ErrorEquals": [
+                          "States.ALL"
+                        ],
+                        "MaxAttempts": 3,
+                        "BackoffRate": 2,
+                        "IntervalSeconds": 1
+                      }
+                    ],
+                    "Catch": [
+                      {
+                        "ErrorEquals": [
+                          "States.ALL"
+                        ],
+                        "Next": "Log Email Failure",
+                        "ResultPath": "$.email_error"
+                      }
+                    ],
+                    "ResultPath": "$.email_result",
+                    "End": true
+                  },
+                  "Log Email Failure": {
+                    "Type": "Pass",
+                    "Result": "Failed to send email after retries",
+                    "ResultPath": "$.email_status",
+                    "End": true
+                  },
+                  "Log Email Not Available": {
+                    "Type": "Pass",
+                    "Result": "No email address provided",
+                    "ResultPath": "$.email_status",
+                    "End": true
+                  }
+                }
+              },
+              "Next": "Parallel Processing"
+            },
+            "Parallel Processing": {
+              "Type": "Parallel",
+              "Branches": [
+                {
+                  "StartAt": "GenerateOutputCSVLambda",
+                  "States": {
+                    "GenerateOutputCSVLambda": {
+                      "Type": "Task",
+                      "Resource": "${GenerateOutputCSVLambda.Arn}",
+                      "Next": "UploadCSVToS3Lambda"
+                    },
+                    "UploadCSVToS3Lambda": {
+                      "Type": "Task",
+                      "Resource": "${UploadCSVToS3Lambda.Arn}",
+                      "End": true
+                    }
+                  }
+                },
+                {
+                  "StartAt": "GenerateSummaryLambda",
+                  "States": {
+                    "GenerateSummaryLambda": {
+                      "Type": "Task",
+                      "Resource": "${GenerateSummaryLambda.Arn}",
+                      "Next": "SummaryReportLambda"
+                    },
+                    "SummaryReportLambda": {
+                      "Type": "Task",
+                      "Resource": "${SummaryReportLambda.Arn}",
+                      "End": true
+                    }
+                  }
+                }
+              ],
+              "Next": "Succeed Workflow Completed"
+            },
+            "Succeed Workflow Completed": {
+              "Type": "Succeed"
+            }
+          }
+        }
+
+  # ---------------------------------------------------------
+  # EventBridge Rule
+  # ---------------------------------------------------------
+  CyberpodiumEventBridgeRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: cyberpodium-eventbridge-rule
+      Description: Trigger Step Function on students.csv upload
+      EventPattern:
+        source:
+          - aws.s3
+        detail-type:
+          - "Object Created"
+        detail:
+          bucket:
+            name:
+              - !Ref CyberpodiumStudentDataBucket
+          object:
+            key:
+              - wildcard: "student-data/*.csv"
+      State: ENABLED
+      Targets:
+        - Arn: !Ref CyberpodiumStepFunction
+          Id: "StepFunctionTarget"
+          RoleArn: !GetAtt CyberpodiumEventBridgeRole.Arn
+
+Outputs:
+  S3BucketName:
+    Description: Input/Output S3 Bucket
+    Value: !Ref CyberpodiumStudentDataBucket
+  StepFunctionArn:
+    Description: ARN of the Step Function
+    Value: !Ref CyberpodiumStepFunction

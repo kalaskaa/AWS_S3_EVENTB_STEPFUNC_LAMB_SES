@@ -1,0 +1,201 @@
+StudentID,StudentName,Email,Mobile,SchoolName,Physics,Chemistry,Mathematics,English,Computer,TotalMarks,ObtainedMarks,Percentage,Rank
+STU001,Kavya Singh,desikahanivibes@gmail.com,9581721736,National Public School,100,95,100,100,103,500,498,99.6,1
+STU002,Aman Malhotra,desikahanivibes@gmail.com,9535078433,Ryan International School,100,97,94,96,109,500,496,99.2,2
+STU003,Ankit Kumar,desikahanivibes@gmail.com,9983143212,DAV Public School,100,100,94,100,101,500,495,99.0,3
+STU004,Vivek Verma,desikahanivibes@gmail.com,9540397721,Modern Public School,100,95,100,94,104,500,493,98.6,4
+STU005,Riya Jain,desikahanivibes@gmail.com,9158469312,Ryan International School,95,100,98,95,104,500,492,98.4,5
+STU006,Aditi Malhotra,desikahanivibes@gmail.com,9136810101,Modern Public School,100,100,98,95,97,500,490,98.0,6
+STU007,Saurabh Bose,desikahanivibes@gmail.com,9803697048,DAV Public School,100,94,98,100,97,500,489,97.8,7
+STU008,Meera Patel,desikahanivibes@gmail.com,9243474346,DAV Public School,94,100,96,93,105,500,488,97.6,8
+STU009,Arjun Kulkarni,desikahanivibes@gmail.com,9537209128,Delhi Public School,97,92,93,100,104,500,486,97.2,9
+STU010,Vivek Reddy,desikahanivibes@gmail.com,9661202046,Kendriya Vidyalaya,94,100,95,100,96,500,485,97.0,10
+STU011,Pooja Yadav,,9246999657,St. Xavier's School,100,99,97,93,95,500,484,96.8,11
+STU012,Rohit Chauhan,,9207260904,Ryan International School,94,99,99,94,96,500,482,96.4,12
+STU013,Arjun Gupta,,9232424129,Army Public School,100,94,93,94,100,500,481,96.2,13
+STU014,Rahul Kumar,,9872059843,Delhi Public School,95,99,96,92,97,500,479,95.8,14
+STU015,Priya Nair,desikahanivibes@gmail.com,9339891874,Ryan International School,95,91,95,98,99,500,478,95.6,15
+STU016,Meera Pandey,,9561472074,DAV Public School,99,90,92,93,102,500,476,95.2,16
+STU017,Karan Kumar,,9389202522,St. Xavier's School,90,100,93,91,101,500,475,95.0,17
+STU018,Saurabh Nair,,9352033402,Delhi Public School,92,94,91,94,103,500,474,94.8,18
+STU019,Arjun Patel,,9337960607,Delhi Public School,89,91,98,94,100,500,472,94.4,19
+STU020,Priya Roy,,9459104846,Kendriya Vidyalaya,95,93,99,90,94,500,471,94.2,20
+STU021,Vivek Yadav,,9582671315,Delhi Public School,95,89,95,91,100,500,470,94.0,21
+STU022,Aman Sinha,,9284804752,Delhi Public School,89,89,91,91,108,500,468,93.6,22
+STU023,Riya Joshi,,9350521056,National Public School,96,90,95,90,96,500,467,93.4,23
+STU024,Aditi Pandey,,9188657677,Army Public School,88,95,97,91,94,500,465,93.0,24
+STU025,Neha Verma,desikahanivibes@gmail.com,9213964191,Ryan International School,90,92,91,89,102,500,464,92.8,25
+STU026,Pooja Singh,,9766961765,Modern Public School,95,90,88,95,94,500,462,92.4,26
+STU027,Priya Singh,,9872039792,Modern Public School,97,91,90,92,91,500,461,92.2,27
+STU028,Saurabh Reddy,,9857862041,Kendriya Vidyalaya,93,91,95,90,91,500,460,92.0,28
+STU029,Meera Nair,,9990467860,Modern Public School,96,90,87,91,94,500,458,91.6,29
+STU030,Rohit Jain,,9459653593,Delhi Public School,94,95,87,93,88,500,457,91.4,30
+STU031,Rahul Nair,,9862297006,Delhi Public School,91,87,92,92,94,500,456,91.2,31
+STU032,Ankit Singh,,9542280000,Delhi Public School,88,88,91,92,95,500,454,90.8,32
+STU033,Karan Bose,,9811806163,National Public School,92,86,85,85,105,500,453,90.6,33
+STU034,Kavya Bose,,9920142918,Ryan International School,94,85,89,90,93,500,451,90.2,34
+STU035,Sneha Roy,,9198295202,Army Public School,87,85,85,89,104,500,450,90.0,35
+STU036,Vikram Joshi,,9261460960,DAV Public School,89,93,87,94,85,500,448,89.6,36
+STU037,Ankit Bose,,9596159496,DAV Public School,84,88,94,84,97,500,447,89.4,37
+STU038,Neha Pandey,,9488313263,Army Public School,87,90,88,86,95,500,446,89.2,38
+STU039,Arjun Malhotra,,9737169793,Kendriya Vidyalaya,91,88,93,87,85,500,444,88.8,39
+STU040,Meera Verma,desikahanivibes@gmail.com,9186893094,Modern Public School,92,88,84,92,87,500,443,88.6,40
+STU041,Riya Mishra,,9620728075,St. Xavier's School,86,87,88,90,91,500,442,88.4,41
+STU042,Meera Singh,,9231786839,DAV Public School,89,87,86,83,95,500,440,88.0,42
+STU043,Rohit Patel,,9149058902,Modern Public School,86,88,82,89,94,500,439,87.8,43
+STU044,Meera Yadav,,9464241365,Delhi Public School,84,88,86,87,92,500,437,87.4,44
+STU045,Sneha Chauhan,,9842850545,National Public School,85,83,82,82,104,500,436,87.2,45
+STU046,Priya Mishra,,9519424798,Delhi Public School,89,86,82,85,92,500,434,86.8,46
+STU047,Vikram Patel,,9200890102,St. Xavier's School,85,86,82,85,95,500,433,86.6,47
+STU048,Rohit Pandey,,9732798360,Kendriya Vidyalaya,84,86,81,83,98,500,432,86.4,48
+STU049,Simran Kumar,,9381624255,Army Public School,83,82,85,81,99,500,430,86.0,49
+STU050,Pooja Malhotra,,9313222852,Kendriya Vidyalaya,87,86,80,82,94,500,429,85.8,50
+STU051,Pooja Mishra,,9605211735,St. Xavier's School,89,90,90,84,75,500,428,85.6,51
+STU052,Aman Mishra,,9134324606,Modern Public School,87,90,80,82,87,500,426,85.2,52
+STU053,Kavya Kulkarni,,9247858999,National Public School,82,84,86,83,90,500,425,85.0,53
+STU054,Aditi Kumar,,9911041293,Delhi Public School,83,80,87,86,87,500,423,84.6,54
+STU055,Aditi Verma,,9140868389,Delhi Public School,88,81,85,87,81,500,422,84.4,55
+STU056,Kavya Mishra,,9645743851,Ryan International School,88,83,87,84,78,500,420,84.0,56
+STU057,Simran Joshi,,9567876643,Army Public School,83,84,87,79,86,500,419,83.8,57
+STU058,Nisha Joshi,,9598121121,Army Public School,81,79,79,87,92,500,418,83.6,58
+STU059,Kavya Roy,,9943199311,Kendriya Vidyalaya,84,81,88,83,80,500,416,83.2,59
+STU060,Meera Roy,,9330492272,Ryan International School,84,84,79,85,83,500,415,83.0,60
+STU061,Sneha Bose,,9612127009,DAV Public School,86,80,84,86,78,500,414,82.8,61
+STU062,Pooja Sharma,,9486633476,National Public School,78,83,87,81,83,500,412,82.4,62
+STU063,Aditi Gupta,,9508883797,Ryan International School,82,85,80,86,78,500,411,82.2,63
+STU064,Simran Kulkarni,,9391284579,National Public School,86,84,79,85,75,500,409,81.8,64
+STU065,Nisha Bose,,9651854791,St. Xavier's School,85,80,84,78,81,500,408,81.6,65
+STU066,Aditya Pandey,,9518752423,Delhi Public School,78,82,82,84,80,500,406,81.2,66
+STU067,Riya Reddy,,9304153871,National Public School,76,80,81,84,84,500,405,81.0,67
+STU068,Arjun Kumar,,9786048973,National Public School,80,79,77,84,84,500,404,80.8,68
+STU069,Karan Sharma,,9439706512,Ryan International School,80,78,78,79,87,500,402,80.4,69
+STU070,Pooja Reddy,,9115222493,Ryan International School,81,84,79,85,72,500,401,80.2,70
+STU071,Nisha Patel,,9622999520,Army Public School,82,81,84,83,70,500,400,80.0,71
+STU072,Ankit Sharma,,9946140035,Army Public School,75,82,84,84,73,500,398,79.6,72
+STU073,Aditya Kulkarni,,9302760207,Army Public School,80,80,82,81,74,500,397,79.4,73
+STU074,Karan Sinha,,9936830397,Delhi Public School,80,81,77,80,77,500,395,79.0,74
+STU075,Meera Kulkarni,desikahanivibes@gmail.com,9464012759,St. Xavier's School,76,77,82,75,84,500,394,78.8,75
+STU076,Aditi Reddy,,9257704040,Ryan International School,79,77,81,78,77,500,392,78.4,76
+STU077,Pooja Bose,,9966620255,St. Xavier's School,78,73,77,81,82,500,391,78.2,77
+STU078,Priya Kumar,,9587585220,DAV Public School,80,80,77,79,74,500,390,78.0,78
+STU079,Aman Reddy,,9348739818,Delhi Public School,76,79,80,75,78,500,388,77.6,79
+STU080,Vikram Chauhan,,9751161739,Kendriya Vidyalaya,73,74,75,73,92,500,387,77.4,80
+STU081,Rohit Yadav,,9551692876,National Public School,73,81,72,80,80,500,386,77.2,81
+STU082,Priya Joshi,,9325965048,Delhi Public School,75,77,75,73,84,500,384,76.8,82
+STU083,Sneha Patel,,9629707351,Delhi Public School,74,71,72,77,89,500,383,76.6,83
+STU084,Neha Malhotra,,9228943295,Delhi Public School,71,75,78,75,82,500,381,76.2,84
+STU085,Sneha Reddy,,9569411644,Modern Public School,80,80,77,78,65,500,380,76.0,85
+STU086,Aditi Chauhan,,9650910723,Kendriya Vidyalaya,71,72,75,79,81,500,378,75.6,86
+STU087,Rahul Verma,,9559293038,DAV Public School,71,71,79,74,82,500,377,75.4,87
+STU088,Kavya Jain,,9757727974,Modern Public School,79,78,71,70,78,500,376,75.2,88
+STU089,Nisha Pandey,,9318730745,Modern Public School,77,70,75,69,83,500,374,74.8,89
+STU090,Meera Gupta,,9769936292,National Public School,73,73,78,73,76,500,373,74.6,90
+STU091,Vivek Bose,,9241003370,St. Xavier's School,69,73,79,79,72,500,372,74.4,91
+STU092,Saurabh Roy,,9554869635,Delhi Public School,73,74,75,76,72,500,370,74.0,92
+STU093,Vivek Kumar,,9128028671,Army Public School,74,74,71,74,76,500,369,73.8,93
+STU094,Meera Chauhan,,9173590655,Kendriya Vidyalaya,78,70,77,76,66,500,367,73.4,94
+STU095,Neha Joshi,,9555583786,National Public School,73,69,70,78,76,500,366,73.2,95
+STU096,Aman Singh,,9894474844,Ryan International School,68,70,73,76,77,500,364,72.8,96
+STU097,Vivek Kulkarni,,9500647538,National Public School,71,69,74,75,74,500,363,72.6,97
+STU098,Neha Kulkarni,,9759092836,Modern Public School,69,67,74,74,78,500,362,72.4,98
+STU099,Arjun Roy,,9461590957,Delhi Public School,72,67,69,69,83,500,360,72.0,99
+STU100,Nisha Sinha,,9910069307,St. Xavier's School,70,66,66,73,84,500,359,71.8,100
+STU101,Aditya Mishra,,9944570079,Kendriya Vidyalaya,68,76,72,70,72,500,358,71.6,101
+STU102,Aditi Singh,,9412564089,Kendriya Vidyalaya,69,72,74,72,69,500,356,71.2,102
+STU103,Nisha Verma,,9590599986,Ryan International School,69,71,70,75,70,500,355,71.0,103
+STU104,Sneha Kulkarni,,9515119615,Army Public School,65,75,66,74,73,500,353,70.6,104
+STU105,Vivek Chauhan,,9886387132,Modern Public School,67,67,73,70,75,500,352,70.4,105
+STU106,Kavya Yadav,,9817959994,Ryan International School,69,74,73,67,67,500,350,70.0,106
+STU107,Aditi Sharma,,9857138043,St. Xavier's School,65,64,71,64,85,500,349,69.8,107
+STU108,Simran Jain,,9679143090,DAV Public School,64,67,72,68,77,500,348,69.6,108
+STU109,Riya Singh,,9676259015,National Public School,65,70,65,74,72,500,346,69.2,109
+STU110,Aman Kumar,,9269844238,National Public School,68,64,66,68,79,500,345,69.0,110
+STU111,Neha Yadav,,9772533296,Kendriya Vidyalaya,67,68,67,72,69,500,343,68.6,111
+STU112,Priya Kulkarni,,9909254681,Army Public School,65,71,67,73,66,500,342,68.4,112
+STU113,Saurabh Pandey,,9127050390,National Public School,73,66,71,64,67,500,341,68.2,113
+STU114,Meera Mishra,,9927394343,Army Public School,69,70,62,69,69,500,339,67.8,114
+STU115,Vivek Sharma,,9480232187,DAV Public School,64,63,72,62,77,500,338,67.6,115
+STU116,Kavya Malhotra,,9226308450,Army Public School,65,71,64,68,68,500,336,67.2,116
+STU117,Ankit Mishra,,9414294924,St. Xavier's School,72,66,62,70,65,500,335,67.0,117
+STU118,Aman Das,,9866916333,Kendriya Vidyalaya,69,68,64,61,72,500,334,66.8,118
+STU119,Riya Kulkarni,,9836699275,Modern Public School,71,66,63,63,69,500,332,66.4,119
+STU120,Nisha Nair,desikahanivibes@gmail.com,9941293476,Army Public School,70,69,63,65,64,500,331,66.2,120
+STU121,Sneha Malhotra,,9581387413,Modern Public School,65,67,64,61,73,500,330,66.0,121
+STU122,Vivek Patel,,9519634045,DAV Public School,64,68,69,67,60,500,328,65.6,122
+STU123,Rahul Reddy,,9703522612,DAV Public School,64,69,61,69,64,500,327,65.4,123
+STU124,Kavya Gupta,,9834823181,Army Public School,68,62,63,63,69,500,325,65.0,124
+STU125,Kavya Chauhan,,9743656582,St. Xavier's School,59,59,60,59,87,500,324,64.8,125
+STU126,Neha Kumar,,9627294805,DAV Public School,64,69,61,65,63,500,322,64.4,126
+STU127,Priya Sharma,,9525729281,National Public School,63,60,68,64,66,500,321,64.2,127
+STU128,Vivek Malhotra,,9453873026,DAV Public School,66,69,63,62,60,500,320,64.0,128
+STU129,Rahul Mishra,,9440684880,Modern Public School,66,63,66,62,61,500,318,63.6,129
+STU130,Kavya Sinha,,9974737501,St. Xavier's School,66,67,61,61,62,500,317,63.4,130
+STU131,Arjun Sharma,,9168977667,DAV Public School,68,64,65,68,50,500,315,63.0,131
+STU132,Riya Pandey,,9190420712,Modern Public School,62,59,57,63,73,500,314,62.8,132
+STU133,Rohit Bose,,9716016053,Army Public School,60,64,63,59,67,500,313,62.6,133
+STU134,Neha Jain,,9795906554,Delhi Public School,58,67,59,57,70,500,311,62.2,134
+STU135,Pooja Gupta,,9675150497,St. Xavier's School,62,65,66,63,54,500,310,62.0,135
+STU136,Aman Kulkarni,,9594961851,Modern Public School,64,56,63,61,64,500,308,61.6,136
+STU137,Arjun Nair,,9193473639,Delhi Public School,60,58,59,62,68,500,307,61.4,137
+STU138,Rahul Bose,,9315438052,DAV Public School,64,59,59,64,60,500,306,61.2,138
+STU139,Rohit Verma,,9316541744,Modern Public School,60,64,62,60,58,500,304,60.8,139
+STU140,Pooja Kulkarni,,9627113172,Army Public School,64,59,64,64,52,500,303,60.6,140
+STU141,Karan Pandey,,9681869819,St. Xavier's School,56,64,63,62,57,500,302,60.4,141
+STU142,Arjun Bose,,9887356955,St. Xavier's School,64,62,55,59,60,500,300,60.0,142
+STU143,Pooja Pandey,,9828465528,Modern Public School,60,58,63,61,57,500,299,59.8,143
+STU144,Aditya Gupta,,9168557353,National Public School,56,60,63,60,58,500,297,59.4,144
+STU145,Rahul Kulkarni,,9882400673,Delhi Public School,57,55,61,59,64,500,296,59.2,145
+STU146,Sneha Joshi,,9872689284,Modern Public School,57,60,63,58,56,500,294,58.8,146
+STU147,Rahul Sharma,,9941718940,St. Xavier's School,60,62,54,55,62,500,293,58.6,147
+STU148,Pooja Nair,,9211066016,Kendriya Vidyalaya,58,55,59,53,67,500,292,58.4,148
+STU149,Vikram Mishra,,9128936202,Delhi Public School,62,58,59,58,53,500,290,58.0,149
+STU150,Neha Chauhan,,9153750561,Modern Public School,55,56,58,58,62,500,289,57.8,150
+STU151,Nisha Jain,,9582465912,Kendriya Vidyalaya,62,60,56,59,50,500,287,57.4,151
+STU152,Ankit Patel,,9627803698,Delhi Public School,55,59,58,59,55,500,286,57.2,152
+STU153,Riya Das,,9594671689,DAV Public School,59,61,58,54,53,500,285,57.0,153
+STU154,Ankit Malhotra,,9534629819,Ryan International School,59,54,54,55,61,500,283,56.6,154
+STU155,Rohit Sinha,,9189122488,St. Xavier's School,54,60,53,55,60,500,282,56.4,155
+STU156,Simran Chauhan,,9996971435,Ryan International School,59,59,53,61,48,500,280,56.0,156
+STU157,Aman Joshi,,9367327999,Kendriya Vidyalaya,55,55,53,53,63,500,279,55.8,157
+STU158,Nisha Sharma,,9685182684,DAV Public School,55,51,51,52,69,500,278,55.6,158
+STU159,Vikram Jain,,9881063643,Ryan International School,56,58,52,54,56,500,276,55.2,159
+STU160,Pooja Chauhan,,9337242990,Ryan International School,52,60,56,52,55,500,275,55.0,160
+STU161,Karan Chauhan,,9887616683,Modern Public School,49,56,52,51,65,500,273,54.6,161
+STU162,Nisha Reddy,,9808309030,Delhi Public School,51,51,59,57,54,500,272,54.4,162
+STU163,Kavya Kumar,,9318487728,Modern Public School,59,55,50,57,50,500,271,54.2,163
+STU164,Vikram Sinha,,9215200867,Ryan International School,49,58,50,50,62,500,269,53.8,164
+STU165,Meera Jain,,9392890827,Modern Public School,48,56,50,50,64,500,268,53.6,165
+STU166,Nisha Das,,9581112066,Modern Public School,48,57,57,55,49,500,266,53.2,166
+STU167,Pooja Das,,9942892550,Kendriya Vidyalaya,50,54,53,57,51,500,265,53.0,167
+STU168,Saurabh Malhotra,,9748382594,Modern Public School,52,54,52,54,52,500,264,52.8,168
+STU169,Arjun Sinha,,9418802737,Ryan International School,50,54,52,57,49,500,262,52.4,169
+STU170,Aman Patel,,9718164037,Delhi Public School,54,52,53,51,51,500,261,52.2,170
+STU171,Sneha Sinha,,9327842815,National Public School,54,47,51,53,55,500,260,52.0,171
+STU172,Aman Pandey,,9863017758,National Public School,50,56,54,49,49,500,258,51.6,172
+STU173,Rahul Pandey,,9176673114,National Public School,53,46,49,56,53,500,257,51.4,173
+STU174,Arjun Das,,9866439942,Modern Public School,49,49,46,49,62,500,255,51.0,174
+STU175,Pooja Jain,,9358160814,Kendriya Vidyalaya,51,47,47,52,57,500,254,50.8,175
+STU176,Pooja Patel,,9627298532,St. Xavier's School,52,46,53,51,50,500,252,50.4,176
+STU177,Neha Das,,9649932221,Ryan International School,52,49,50,53,47,500,251,50.2,177
+STU178,Saurabh Verma,,9842579978,St. Xavier's School,47,47,53,51,52,500,250,50.0,178
+STU179,Aman Yadav,,9551885010,Ryan International School,52,44,52,45,55,500,248,49.6,179
+STU180,Vivek Nair,,9409417735,Army Public School,50,47,53,48,49,500,247,49.4,180
+STU181,Aditya Jain,,9644911794,Delhi Public School,44,53,44,45,59,500,245,49.0,181
+STU182,Simran Roy,,9466267641,Kendriya Vidyalaya,53,45,52,52,42,500,244,48.8,182
+STU183,Arjun Joshi,,9333852243,St. Xavier's School,44,51,52,43,53,500,243,48.6,183
+STU184,Saurabh Mishra,,9947320741,Ryan International School,47,49,44,48,53,500,241,48.2,184
+STU185,Riya Nair,,9454422676,Army Public School,53,48,51,49,39,500,240,48.0,185
+STU186,Simran Nair,,9595972035,National Public School,50,51,45,51,41,500,238,47.6,186
+STU187,Riya Roy,,9453170672,National Public School,48,48,52,50,39,500,237,47.4,187
+STU188,Saurabh Sharma,,9617858900,DAV Public School,52,44,44,50,46,500,236,47.2,188
+STU189,Priya Yadav,,9447254653,DAV Public School,47,45,49,46,47,500,234,46.8,189
+STU190,Karan Singh,,9244911951,Army Public School,43,51,50,42,47,500,233,46.6,190
+STU191,Neha Bose,,9970280053,National Public School,50,49,47,45,41,500,232,46.4,191
+STU192,Ankit Joshi,,9239847009,St. Xavier's School,50,51,49,50,30,500,230,46.0,192
+STU193,Vivek Mishra,,9630817308,DAV Public School,49,46,48,40,46,500,229,45.8,193
+STU194,Vikram Singh,,9291085431,St. Xavier's School,49,40,45,40,53,500,227,45.4,194
+STU195,Vivek Das,,9565282606,Delhi Public School,49,47,47,43,40,500,226,45.2,195
+STU196,Aditya Yadav,,9872189942,Kendriya Vidyalaya,46,48,45,40,45,500,224,44.8,196
+STU197,Nisha Kumar,,9591227393,Kendriya Vidyalaya,49,48,44,43,39,500,223,44.6,197
+STU198,Riya Yadav,,9460364985,Delhi Public School,46,47,41,49,39,500,222,44.4,198
+STU199,Kavya Reddy,,9284892005,St. Xavier's School,46,39,42,49,44,500,220,44.0,199
+STU200,Aditya Das,,9143783448,Delhi Public School,45,48,47,38,41,500,219,43.8,200

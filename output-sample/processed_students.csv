@@ -1,0 +1,11 @@
+name,email,rank,category,scholarship_percentage,scholarship_amount,remaining_fee,original_fee
+Student 1,desikahanivibes@gmail.com,1,General,100,2000000,0,2000000
+Student 2,desikahanivibes@gmail.com,2,General,100,2000000,0,2000000
+Student 3,desikahanivibes@gmail.com,3,General,100,2000000,0,2000000
+Student 4,desikahanivibes@gmail.com,4,General,100,2000000,0,2000000
+Student 5,desikahanivibes@gmail.com,5,General,100,2000000,0,2000000
+Student 6,desikahanivibes@gmail.com,6,General,75,1500000,500000,2000000
+Student 7,desikahanivibes@gmail.com,7,General,75,1500000,500000,2000000
+Student 8,desikahanivibes@gmail.com,8,General,75,1500000,500000,2000000
+Student 9,desikahanivibes@gmail.com,9,General,75,1500000,500000,2000000
+Student 10,desikahanivibes@gmail.com,10,General,75,1500000,500000,2000000
