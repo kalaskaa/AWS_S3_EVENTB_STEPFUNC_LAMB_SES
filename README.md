@@ -28,7 +28,7 @@ The solution uses a serverless orchestration pattern:
 - [lambda-source](lambda-source): Lambda implementation files.
 - [sample-data/cyberpodium-students_sample_200.csv](sample-data/cyberpodium-students_sample_200.csv): sample student dataset.
 - [output-sample](output-sample): example processed outputs.
-- [scripts](scripts): packaging scripts for deployment.
+- [deployment code](deployment code/artifacts/): packaging scripts for deployment.
 
 ## Documentation
 - [docs/cyberpodium-Architecture.md](docs/cyberpodium-Architecture.md)
