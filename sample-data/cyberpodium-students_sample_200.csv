@@ -1,19 +1,19 @@
 StudentID,StudentName,Email,Mobile,SchoolName,Physics,Chemistry,Mathematics,English,Computer,TotalMarks,ObtainedMarks,Percentage,Rank
-STU001,Kavya Singh,info.cyberpodium.com,8000000236,National Public School,100,95,100,100,103,500,498,99.6,1
-STU002,Aman Malhotra,info.cyberpodium.com,8000000236,Ryan International School,100,97,94,96,109,500,496,99.2,2
-STU003,Ankit Kumar,info.cyberpodium.com,8000000236,DAV Public School,100,100,94,100,101,500,495,99,3
-STU004,Vivek Verma,info.cyberpodium.com,8000000236,Modern Public School,100,95,100,94,104,500,493,98.6,4
-STU005,Riya Jain,info.cyberpodium.com,8000000236,Ryan International School,95,100,98,95,104,500,492,98.4,5
-STU006,Aditi Malhotra,info.cyberpodium.com,8000000236,Modern Public School,100,100,98,95,97,500,490,98,6
-STU007,Saurabh Bose,info.cyberpodium.com,8000000236,DAV Public School,100,94,98,100,97,500,489,97.8,7
-STU008,Meera Patel,info.cyberpodium.com,8000000236,DAV Public School,94,100,96,93,105,500,488,97.6,8
-STU009,Arjun Kulkarni,info.cyberpodium.com,8000000236,Delhi Public School,97,92,93,100,104,500,486,97.2,9
-STU010,Vivek Reddy,info.cyberpodium.com,8000000236,Kendriya Vidyalaya,94,100,95,100,96,500,485,97,10
+STU001,Kavya Singh,ashishkalaskar9@gmail.com,8000000236,National Public School,100,95,100,100,103,500,498,99.6,1
+STU002,Aman Malhotra,ashishkalaskar9@gmail.com,8000000236,Ryan International School,100,97,94,96,109,500,496,99.2,2
+STU003,Ankit Kumar,ashishkalaskar9@gmail.com,8000000236,DAV Public School,100,100,94,100,101,500,495,99,3
+STU004,Vivek Verma,ashishkalaskar9@gmail.com,8000000236,Modern Public School,100,95,100,94,104,500,493,98.6,4
+STU005,Riya Jain,ashishkalaskar9@gmail.com,8000000236,Ryan International School,95,100,98,95,104,500,492,98.4,5
+STU006,Aditi Malhotra,ashishkalaskar9@gmail.com,8000000236,Modern Public School,100,100,98,95,97,500,490,98,6
+STU007,Saurabh Bose,ashishkalaskar9@gmail.com,8000000236,DAV Public School,100,94,98,100,97,500,489,97.8,7
+STU008,Meera Patel,ashishkalaskar9@gmail.com,8000000236,DAV Public School,94,100,96,93,105,500,488,97.6,8
+STU009,Arjun Kulkarni,ashishkalaskar9@gmail.com,8000000236,Delhi Public School,97,92,93,100,104,500,486,97.2,9
+STU010,Vivek Reddy,ashishkalaskar9@gmail.com,8000000236,Kendriya Vidyalaya,94,100,95,100,96,500,485,97,10
 STU011,Pooja Yadav,,8000000236,St. Xavier's School,100,99,97,93,95,500,484,96.8,11
 STU012,Rohit Chauhan,,8000000236,Ryan International School,94,99,99,94,96,500,482,96.4,12
 STU013,Arjun Gupta,,8000000236,Army Public School,100,94,93,94,100,500,481,96.2,13
 STU014,Rahul Kumar,,8000000236,Delhi Public School,95,99,96,92,97,500,479,95.8,14
-STU015,Priya Nair,info.cyberpodium.com,8000000236,Ryan International School,95,91,95,98,99,500,478,95.6,15
+STU015,Priya Nair,ashishkalaskar9@gmail.com,8000000236,Ryan International School,95,91,95,98,99,500,478,95.6,15
 STU016,Meera Pandey,,8000000236,DAV Public School,99,90,92,93,102,500,476,95.2,16
 STU017,Karan Kumar,,8000000236,St. Xavier's School,90,100,93,91,101,500,475,95,17
 STU018,Saurabh Nair,,8000000236,Delhi Public School,92,94,91,94,103,500,474,94.8,18
@@ -23,7 +23,7 @@ STU021,Vivek Yadav,,8000000236,Delhi Public School,95,89,95,91,100,500,470,94,21
 STU022,Aman Sinha,,8000000236,Delhi Public School,89,89,91,91,108,500,468,93.6,22
 STU023,Riya Joshi,,8000000236,National Public School,96,90,95,90,96,500,467,93.4,23
 STU024,Aditi Pandey,,8000000236,Army Public School,88,95,97,91,94,500,465,93,24
-STU025,Neha Verma,info.cyberpodium.com,8000000236,Ryan International School,90,92,91,89,102,500,464,92.8,25
+STU025,Neha Verma,ashishkalaskar9@gmail.com,8000000236,Ryan International School,90,92,91,89,102,500,464,92.8,25
 STU026,Pooja Singh,,8000000236,Modern Public School,95,90,88,95,94,500,462,92.4,26
 STU027,Priya Singh,,8000000236,Modern Public School,97,91,90,92,91,500,461,92.2,27
 STU028,Saurabh Reddy,,8000000236,Kendriya Vidyalaya,93,91,95,90,91,500,460,92,28
@@ -38,7 +38,7 @@ STU036,Vikram Joshi,,8000000236,DAV Public School,89,93,87,94,85,500,448,89.6,36
 STU037,Ankit Bose,,8000000236,DAV Public School,84,88,94,84,97,500,447,89.4,37
 STU038,Neha Pandey,,8000000236,Army Public School,87,90,88,86,95,500,446,89.2,38
 STU039,Arjun Malhotra,,8000000236,Kendriya Vidyalaya,91,88,93,87,85,500,444,88.8,39
-STU040,Meera Verma,info.cyberpodium.com,8000000236,Modern Public School,92,88,84,92,87,500,443,88.6,40
+STU040,Meera Verma,ashishkalaskar9@gmail.com,8000000236,Modern Public School,92,88,84,92,87,500,443,88.6,40
 STU041,Riya Mishra,,8000000236,St. Xavier's School,86,87,88,90,91,500,442,88.4,41
 STU042,Meera Singh,,8000000236,DAV Public School,89,87,86,83,95,500,440,88,42
 STU043,Rohit Patel,,8000000236,Modern Public School,86,88,82,89,94,500,439,87.8,43
@@ -73,7 +73,7 @@ STU071,Nisha Patel,,8000000236,Army Public School,82,81,84,83,70,500,400,80,71
 STU072,Ankit Sharma,,8000000236,Army Public School,75,82,84,84,73,500,398,79.6,72
 STU073,Aditya Kulkarni,,8000000236,Army Public School,80,80,82,81,74,500,397,79.4,73
 STU074,Karan Sinha,,8000000236,Delhi Public School,80,81,77,80,77,500,395,79,74
-STU075,Meera Kulkarni,info.cyberpodium.com,8000000236,St. Xavier's School,76,77,82,75,84,500,394,78.8,75
+STU075,Meera Kulkarni,ashishkalaskar9@gmail.com,8000000236,St. Xavier's School,76,77,82,75,84,500,394,78.8,75
 STU076,Aditi Reddy,,8000000236,Ryan International School,79,77,81,78,77,500,392,78.4,76
 STU077,Pooja Bose,,8000000236,St. Xavier's School,78,73,77,81,82,500,391,78.2,77
 STU078,Priya Kumar,,8000000236,DAV Public School,80,80,77,79,74,500,390,78,78
@@ -118,7 +118,7 @@ STU116,Kavya Malhotra,,8000000236,Army Public School,65,71,64,68,68,500,336,67.2
 STU117,Ankit Mishra,,8000000236,St. Xavier's School,72,66,62,70,65,500,335,67,117
 STU118,Aman Das,,8000000236,Kendriya Vidyalaya,69,68,64,61,72,500,334,66.8,118
 STU119,Riya Kulkarni,,8000000236,Modern Public School,71,66,63,63,69,500,332,66.4,119
-STU120,Nisha Nair,info.cyberpodium.com,8000000236,Army Public School,70,69,63,65,64,500,331,66.2,120
+STU120,Nisha Nair,ashishkalaskar9@gmail.com,8000000236,Army Public School,70,69,63,65,64,500,331,66.2,120
 STU121,Sneha Malhotra,,8000000236,Modern Public School,65,67,64,61,73,500,330,66,121
 STU122,Vivek Patel,,8000000236,DAV Public School,64,68,69,67,60,500,328,65.6,122
 STU123,Rahul Reddy,,8000000236,DAV Public School,64,69,61,69,64,500,327,65.4,123
